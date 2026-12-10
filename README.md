@@ -20,7 +20,18 @@ Desde la carpeta del repositorio, instala la dependencia y ejecuta el cálculo c
 
 ```sh
 python -m pip install -r requirements.txt
-python modelo/modelo_ciclo_Gavin_interpolacion_manual.py
+python modelo/modelo_ciclo_Gavin_interpolacion_manual.py   # tablas, interpolaciones y caso base
+python modelo/verificacion_y_sensibilidad.py               # segunda ley, caso corregido y barridos
+python -m unittest discover tests                          # comprobaciones
 ```
 
-El programa escribe los CSV junto al script. En el caso base, el ciclo entrega 1179,92 kJ/kg de trabajo neto y una eficiencia térmica de 46,36 %.
+Los programas escriben los CSV en `modelo/`. Para redibujar el diagrama T-s y la sensibilidad, instala `matplotlib` y ejecuta `python modelo/graficas.py`.
+
+## Resultados
+
+| Caso | Trabajo neto (kJ/kg) | Eficiencia térmica |
+|---|---:|---:|
+| A. Condiciones del diagrama de Urieli | 1179,92 | 46,36 % |
+| B. Estados t8 y 7 corregidos por segunda ley | 1178,19 | 46,26 % |
+
+En el caso A, la extracción t8 (8 MPa, 350 °C) queda por debajo de la expansión isentrópica y el trabajo de la bomba de condensado es menor que el reversible. El caso B corrige ambos estados. Los barridos parten del caso B y mantienen constantes las eficiencias isentrópicas de las turbinas.
